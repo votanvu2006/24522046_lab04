@@ -42,3 +42,33 @@
 - Appeal fields and their validation limits are implementation choices.
 - The demo appeal window is 24 hours from initial dossier creation.
 - The slides provided so far do not define the comparison matrix formula.
+
+## Homework 3 — URL-Driven Photo Gallery
+
+- [x] Add the /gallery page and navigation.
+- [x] Display three local JPEG images in a responsive grid.
+- [x] Derive the selected photo from the photoId URL parameter.
+- [x] Open the selected photo using the native HTML dialog.
+- [x] Support direct links and reloading with a selected photo.
+- [x] Synchronize closing and Escape with the URL.
+- [x] Preserve unrelated query parameters.
+- [x] Implement focus restoration to the initiating thumbnail.
+- [x] Handle invalid photo IDs.
+- [x] Pass the 15 existing HW1–HW2 tests.
+- [x] Pass frontend lint and production build.
+- [ ] Confirm keyboard focus containment and restoration in the browser.
+
+No automated gallery tests were added.
+Full WCAG 2.2 AA conformance has not been assessed.
+
+## Homework 4 — Fair-Play Comparison
+
+- [x] Add the /fair-play page and navigation.
+- [x] Reuse existing dossier routes and the SLA timer.
+- [x] Display a pending-requirements table.
+- [ ] Confirm dossier inputs and calculation rules with the lecturer.
+- [ ] Implement computeMatrix(dossierData).
+- [ ] Derive the comparison matrix during render using useMemo.
+- [ ] Add tests for the confirmed calculation rules.
+
+The current table is a placeholder, not the completed comparison matrix.

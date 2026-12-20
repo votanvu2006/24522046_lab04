@@ -547,3 +547,41 @@ a:focus-visible {
   border: 1px solid #a16207;
   border-radius: 12px;
 }
+
+.matrix-section {
+  margin-top: 32px;
+}
+
+.matrix-notice {
+  padding: 16px;
+  border-left: 4px solid #fbbf24;
+  background: #332817;
+  color: #fde68a;
+}
+
+.matrix-scroll {
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.comparison-table caption {
+  margin-bottom: 12px;
+  color: #cbc6db;
+  text-align: left;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 14px;
+  border: 1px solid #65577e;
+}
+
+.comparison-table thead {
+  background: #35254f;
+}
