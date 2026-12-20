@@ -11,6 +11,7 @@ import {
   DossierPage,
   TribunalPage,
 } from "./features/tribunal/TribunalPage";
+import { FairPlayAppealPortal } from "./features/tribunal/FairPlayAppealPortal";
 import { PhotoGalleryPage } from "./features/gallery/PhotoGalleryPage";
 import "./App.css";
 
@@ -21,6 +22,7 @@ function App() {
         <NavLink to="/swipe">HW1 · Card Swipe</NavLink>
         <NavLink to="/tribunal">HW2 · Fair-Play Tribunal</NavLink>
         <NavLink to="/gallery">HW3 · Photo Gallery</NavLink>
+        <NavLink to="/fair-play">HW4 · Comparison</NavLink>
       </nav>
 
       <Routes>
@@ -36,11 +38,16 @@ function App() {
         <Route path="/gallery" element={<PhotoGalleryPage />} />
 
         <Route
+          path="/fair-play"
+          element={<FairPlayAppealPortal />}
+        />
+
+        <Route
           path="*"
           element={
             <main className="app">
               <h1>Không tìm thấy trang</h1>
-              <Link to="/gallery">Về bộ sưu tập ảnh</Link>
+              <Link to="/fair-play">Về trang Fair-Play Comparison</Link>
             </main>
           }
         />
