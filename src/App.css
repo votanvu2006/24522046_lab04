@@ -1,0 +1,225 @@
+.app {
+  width: min(100% - 32px, 960px);
+  margin: 0 auto;
+  padding: 56px 0;
+}
+
+.page-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #c4b5fd;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.page-header h1 {
+  margin: 12px 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.subtitle {
+  color: #b9b5cb;
+  line-height: 1.6;
+}
+
+.deck-panel {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  min-height: 420px;
+}
+
+.deck-count {
+  margin: 0;
+  color: #b9b5cb;
+  font-size: 0.875rem;
+}
+
+.profile-card {
+  width: min(100%, 360px);
+  overflow: hidden;
+  border: 1px solid #48405f;
+  border-radius: 24px;
+  background: #211c32;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 25%);
+}
+
+.profile-avatar {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  background: linear-gradient(135deg, #7c3aed, #be185d);
+  color: white;
+  font-size: 5rem;
+  font-weight: 800;
+}
+
+.profile-content {
+  padding: 28px;
+}
+
+.profile-label {
+  color: #d8b4fe;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.profile-content h2 {
+  margin: 12px 0;
+  font-size: 1.8rem;
+}
+
+.profile-content p {
+  margin: 0;
+  color: #cbc6db;
+  line-height: 1.7;
+}
+
+.message {
+  max-width: 440px;
+  padding: 24px;
+  border: 1px solid #a44b68;
+  border-radius: 16px;
+  background: #321d2b;
+  line-height: 1.6;
+}
+
+.swipe-actions {
+  display: flex;
+  gap: 10px;
+  width: min(100%, 360px);
+}
+
+.action-button {
+  flex: 1;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms, transform 150ms;
+}
+
+.action-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.action-button:focus-visible {
+  outline: 3px solid #f5d0fe;
+  outline-offset: 4px;
+}
+
+.action-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.action-left {
+  background: #9f294e;
+}
+
+.action-up {
+  background: #6d28d9;
+}
+
+.action-right {
+  background: #166650;
+}
+
+.save-status {
+  margin: 0;
+  color: #b9b5cb;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.swipe-error {
+  max-width: 360px;
+  color: #fda4af;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.empty-state {
+  align-self: center;
+  text-align: center;
+}
+
+.empty-state p {
+  color: #b9b5cb;
+  line-height: 1.6;
+}
+
+.swipe-instructions {
+  margin: 0;
+  color: #b9b5cb;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.profile-card {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.profile-card:active {
+  cursor: grabbing;
+}
+
+.profile-card:focus-visible,
+.deck-panel:focus-visible {
+  outline: 3px solid #d8b4fe;
+  outline-offset: 6px;
+}
+
+.deck-panel {
+  border-radius: 24px;
+}
+
+.deck-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 360px);
+  color: #b9b5cb;
+  font-size: 0.875rem;
+}
+
+.deck-stats strong {
+  color: #e9d5ff;
+}
+
+.undo-button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #65577e;
+  border-radius: 12px;
+  background: #211c32;
+  color: #e9d5ff;
+  cursor: pointer;
+}
+
+.undo-button:hover:not(:disabled) {
+  background: #352a49;
+}
+
+.undo-button:focus-visible {
+  outline: 3px solid #d8b4fe;
+  outline-offset: 4px;
+}
+
+.undo-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
