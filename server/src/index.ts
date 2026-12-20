@@ -4,6 +4,8 @@ import cors from "cors";
 import mongoose from "mongoose";
 import { Profile } from "./models/Profile.js";
 import { Swipe } from "./models/Swipe.js";
+import { Dossier } from "./models/Dossier.js";
+import { tribunalRouter } from "./routes/tribunal.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
@@ -16,6 +18,10 @@ app.use(
 
 app.use(express.json());
 
+// Routes của Homework 2.
+app.use("/api", tribunalRouter);
+
+// Routes của Homework 1.
 app.get("/api/health", (_req, res) => {
   const connected = mongoose.connection.readyState === 1;
 
@@ -32,10 +38,7 @@ app.get("/api/profiles", async (_req, res) => {
     res.status(200).json(profiles);
   } catch (error: unknown) {
     console.error("Failed to load profiles:", error);
-
-    res.status(500).json({
-      error: "Unable to load profiles",
-    });
+    res.status(500).json({ error: "Unable to load profiles" });
   }
 });
 
@@ -77,35 +80,24 @@ app.post("/api/swipe", async (req, res) => {
     res.status(201).json(swipe);
   } catch (error: unknown) {
     console.error("Failed to save swipe:", error);
-
-    res.status(500).json({
-      error: "Unable to save swipe",
-    });
+    res.status(500).json({ error: "Unable to save swipe" });
   }
 });
 
-// API bổ sung để Undo đồng bộ với database.
 app.delete("/api/swipe/:id", async (req, res) => {
   const id = req.params.id;
 
   if (!mongoose.isObjectIdOrHexString(id)) {
-    res.status(400).json({
-      error: "Invalid swipe ID",
-    });
+    res.status(400).json({ error: "Invalid swipe ID" });
     return;
   }
 
   try {
     await Swipe.deleteOne({ _id: id });
-
-    // Nếu bản ghi đã bị xóa, kết quả cuối vẫn là đã hoàn tác.
     res.status(204).send();
   } catch (error: unknown) {
     console.error("Failed to undo swipe:", error);
-
-    res.status(500).json({
-      error: "Unable to undo swipe",
-    });
+    res.status(500).json({ error: "Unable to undo swipe" });
   }
 });
 
@@ -119,6 +111,9 @@ async function startServer(): Promise<void> {
   await mongoose.connect(mongodbUri, {
     serverSelectionTimeoutMS: 5000,
   });
+
+  // Đảm bảo unique index của playerId đã sẵn sàng.
+  await Dossier.init();
 
   console.log("MongoDB connected");
 
